@@ -9,3 +9,4 @@ pub mod smb_api;
 pub mod simple;
 pub mod uac2_api;
 pub mod visualizer_api;
+pub mod semantic_search;
