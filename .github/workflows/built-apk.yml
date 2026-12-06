@@ -32,7 +32,7 @@ jobs:
         run: |
           cargo install cargo-ndk
           cargo install flutter_rust_bridge_codegen    
-       - name: Download all-MiniLM-L6-v2 model files
+      - name: Download all-MiniLM-L6-v2 model files
         run: |
           mkdir -p assets/models/all-MiniLM-L6-v2
           REPO="sentence-transformers/all-MiniLM-L6-v2/resolve/main"
