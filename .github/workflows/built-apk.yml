@@ -1,0 +1,58 @@
+name: Build Android APK (Semantic AI)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    name: Build Flick APK with all-MiniLM-L6-v2
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.47.2'
+          cache: true
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi
+
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        id: ndk
+        with:
+          ndk-version: r26d
+
+      - name: Install cargo-ndk and flutter_rust_bridge_codegen
+        run: |
+          cargo install cargo-ndk
+          cargo install flutter_rust_bridge_codegen --version 2.13.0
+
+      - name: Download all-MiniLM-L6-v2 model files
+        run: |
+          mkdir -p assets/models/all-MiniLM-L6-v2
+          curl -L https://huggingface.co -o assets/models/all-MiniLM-L6-v2/config.json
+          curl -L https://huggingface.co -o assets/models/all-MiniLM-L6-v2/tokenizer.json
+          curl -L https://huggingface.co -o assets/models/all-MiniLM-L6-v2/model.safetensors
+
+      - name: Generate Flutter-Rust bridge bindings
+        run: flutter_rust_bridge_codegen generate
+
+      - name: Flutter pub get
+        run: flutter pub get
+
+      - name: Build Android Release APK
+        env:
+          ANDROID_NDK_HOME: ${{ steps.ndk.outputs.ndk-path }}
+        run: flutter build apk --release --split-per-abi
+
+      - name: Upload APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: Flick-Semantic-APK
+          path: build/app/outputs/flutter-apk/*.apk
