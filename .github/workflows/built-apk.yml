@@ -31,15 +31,15 @@ jobs:
       - name: Install cargo-ndk and flutter_rust_bridge_codegen
         run: |
           cargo install cargo-ndk
-          cargo install flutter_rust_bridge_codegen --version 2.13.0
-
-      - name: Download all-MiniLM-L6-v2 model files
+          cargo install flutter_rust_bridge_codegen --version   
+       - name: Download all-MiniLM-L6-v2 model files
         run: |
           mkdir -p assets/models/all-MiniLM-L6-v2
-          BASE_URL="https://huggingface.co"
-          curl -fL "$BASE_URL/config.json" -o assets/models/all-MiniLM-L6-v2/config.json
-          curl -fL "$BASE_URL/tokenizer.json" -o assets/models/all-MiniLM-L6-v2/tokenizer.json
-          curl -fL "$BASE_URL/model.safetensors" -o assets/models/all-MiniLM-L6-v2/model.safetensors
+          REPO="sentence-transformers/all-MiniLM-L6-v2/resolve/main"
+          HOST="https://huggingface.co"
+          curl -fL "$HOST/$REPO/config.json" -o assets/models/all-MiniLM-L6-v2/config.json
+          curl -fL "$HOST/$REPO/tokenizer.json" -o assets/models/all-MiniLM-L6-v2/tokenizer.json
+          curl -fL "$HOST/$REPO/model.safetensors" -o assets/models/all-MiniLM-L6-v2/model.safetensors
 
       - name: Generate Flutter-Rust bridge bindings
         run: flutter_rust_bridge_codegen generate
