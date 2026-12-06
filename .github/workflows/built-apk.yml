@@ -41,9 +41,7 @@ jobs:
           curl -fL "$HOST/$REPO/tokenizer.json" -o assets/models/all-MiniLM-L6-v2/tokenizer.json
           curl -fL "$HOST/$REPO/model.safetensors" -o assets/models/all-MiniLM-L6-v2/model.safetensors
       - name: Install Linux audio dependencies
-        run: |
-        sudo apt-get update
-        sudo apt-get install -y libasound2-dev pkg-config
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev pkg-config
 
       - name: Generate Flutter-Rust bridge bindings
         run: flutter_rust_bridge_codegen generate
