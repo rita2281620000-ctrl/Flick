@@ -36,9 +36,10 @@ jobs:
       - name: Download all-MiniLM-L6-v2 model files
         run: |
           mkdir -p assets/models/all-MiniLM-L6-v2
-          curl -L https://huggingface.co -o assets/models/all-MiniLM-L6-v2/config.json
-          curl -L https://huggingface.co -o assets/models/all-MiniLM-L6-v2/tokenizer.json
-          curl -L https://huggingface.co -o assets/models/all-MiniLM-L6-v2/model.safetensors
+          BASE_URL="https://huggingface.co"
+          curl -fL "$BASE_URL/config.json" -o assets/models/all-MiniLM-L6-v2/config.json
+          curl -fL "$BASE_URL/tokenizer.json" -o assets/models/all-MiniLM-L6-v2/tokenizer.json
+          curl -fL "$BASE_URL/model.safetensors" -o assets/models/all-MiniLM-L6-v2/model.safetensors
 
       - name: Generate Flutter-Rust bridge bindings
         run: flutter_rust_bridge_codegen generate
