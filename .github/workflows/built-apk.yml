@@ -1,4 +1,4 @@
-8name: Build Android APK (Semantic AI)
+name: Build Android APK (Semantic AI)
 
 on:
   workflow_dispatch:
