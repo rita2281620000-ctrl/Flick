@@ -129,6 +129,7 @@ flutter:
     - assets/fonts/GoogleSansFlex-OFL.txt
     - assets/fonts/NotoSansSC-OFL.txt
     - assets/fonts/NotoSansTagalog-OFL.txt
+    - assets/models/all-MiniLM-L6-v2/
 
   shaders:
     - shaders/fluid_background.frag
