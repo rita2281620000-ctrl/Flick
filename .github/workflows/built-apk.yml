@@ -1,4 +1,4 @@
-name: Build Android APK (Semantic AI)
+8name: Build Android APK (Semantic AI)
 
 on:
   workflow_dispatch:
@@ -43,7 +43,8 @@ jobs:
       
       - name: Install Linux audio dependencies
         run: sudo apt-get update && sudo apt-get install -y libasound2-dev pkg-config 
-      - name: Generate Flutter-Rust bridge bindings
+
+      - name: Generate Flutter-Rust bridge bindings
         run: flutter_rust_bridge_codegen generate
 
       - name: Flutter pub get
