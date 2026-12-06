@@ -1,3 +1,8 @@
+# Semantic search engine (all-MiniLM-L6-v2 via pure-Rust Candle)
+candle-core = "0.8"
+candle-nn = "0.8"
+candle-transformers = "0.8"
+tokenizers = { version = "0.20", default-features = false, features = ["fancy-regex"] }
 # Android targets configuration for cpal/oboe C++ dependencies
 
 [target.aarch64-linux-android]
