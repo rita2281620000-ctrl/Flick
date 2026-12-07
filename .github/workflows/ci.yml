@@ -133,8 +133,7 @@ jobs:
       - name: Ensure dummy google-services.json for CI
         run: test -f android/app/google-services.json || printf '{"project_info":{"project_number":"000000000000","project_id":"flick-ci-dummy","storage_bucket":"flick-ci-dummy.appspot.com"},"client":[{"client_info":{"mobilesdk_app_id":"1:000000000000:android:0000000000000000","android_client_info":{"package_name":"com.mossapps.flick"}},"oauth_client":[],"api_key":[{"current_key":"AIzaSyDummyKeyForCIBuildOnly000000000"}],"services":{"appinvite_service":{"other_platform_oauth_client":[]}}}],"configuration_version":"1"}\n' > android/app/google-services.json
 
-      - name: Use debug signing for CI release build
-        run: sed -i -E 's/signingConfigs\.(release|getByName\("release"\))/signingConfigs.debug/g' android/app/build.gradle*
+        run: sed -i -E '/signingConfig/s/(signingConfigs\.(release|getByName\("release"\)))/signingConfigs.debug/g; /sourceSets/,/^\}/s/\.debug/.release/g' android/app/build.gradle*
 
       - name: Build APK (arm64)
         env:
