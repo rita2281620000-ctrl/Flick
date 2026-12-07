@@ -129,9 +129,19 @@ jobs:
 
       - name: flutter test
         run: flutter test
-        
+
       - name: Build APK (arm64)
-        run: flutter build apk --release --target-platform android-arm64
+        env:
+        ANDROID_NDK_ROOT: /usr/local/lib/android/sdk/ndk/28.2.13676358
+        BINDGEN_EXTRA_CLANG_ARGS_aarch64_linux_android: >-
+            --target=aarch64-linux-android21
+            --sysroot=/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot
+            -isystem/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include
+            -isystem/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android
+        CFLAGS_aarch64_linux_android: >-
+            --sysroot=/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot
+            -isystem/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android
+        run: flutter build apk --release --target-platform android-arm64       
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
