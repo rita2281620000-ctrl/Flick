@@ -88,8 +88,8 @@ jobs:
         # so those binaries can't link. Run only lib unit tests; the two
         # non-#[ignore] integration tests just construct structs (no behavior
         # coverage). Add "rlib" to crate-type if integration tests are needed.
-        run: cargo test --lib --manifest-path rust/Cargo.toml
-
+        run: cargo test --lib --manifest-path rust/Cargo.toml 
+  
   dart-checks:
     name: Flutter analyze + test
     runs-on: ubuntu-latest
