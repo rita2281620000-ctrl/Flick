@@ -33,7 +33,7 @@ libc = "0.2"
 candle-core = "0.8"
 candle-nn = "0.8"
 candle-transformers = "0.8"
-tokenizers = { version = "0.20", default-features = false, features = ["fancy-regex"] }
+tokenizers = { version = "0.21", default-features = false, features = ["fancy-regex"] }
 # Error handling (UAC2 + general)
 thiserror = "2.0"
 
