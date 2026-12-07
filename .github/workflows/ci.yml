@@ -90,7 +90,7 @@ jobs:
         # coverage). Add "rlib" to crate-type if integration tests are needed.
         run: cargo test --lib --manifest-path rust/Cargo.toml
 
-  dart-checks:
+dart-checks:
     name: Flutter analyze + test
     runs-on: ubuntu-latest
     timeout-minutes: 30
