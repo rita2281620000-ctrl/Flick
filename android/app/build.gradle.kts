@@ -145,11 +145,13 @@ android {
 
     buildTypes {
         release {
-                        signingConfig = if (keystoreFile.exists()) {
+            signingConfig = if (keystoreFile.exists()) {
                 signingConfigs.getByName("release")
             } else {
                 signingConfigs.getByName("debug")
             }
+            isMinifyEnabled = false
+            isShrinkResources = false
         }
     }
 }
