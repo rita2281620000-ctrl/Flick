@@ -88,8 +88,8 @@ jobs:
         # so those binaries can't link. Run only lib unit tests; the two
         # non-#[ignore] integration tests just construct structs (no behavior
         # coverage). Add "rlib" to crate-type if integration tests are needed.
-        run: cargo test --lib --manifest-path rust/Cargo.toml 
-  
+        run: cargo test --lib --manifest-path rust/Cargo.toml
+
   dart-checks:
     name: Flutter analyze + test
     runs-on: ubuntu-latest
@@ -128,30 +128,14 @@ jobs:
         run: flutter analyze --no-fatal-infos
 
       - name: flutter test
-        run: flutter test
+        run: flutter test   
 
-      - name: Ensure dummy google-services.json for CI
-        run: test -f android/app/google-services.json || printf '{"project_info":{"project_number":"000000000000","project_id":"flick-ci-dummy","storage_bucket":"flick-ci-dummy.appspot.com"},"client":[{"client_info":{"mobilesdk_app_id":"1:000000000000:android:0000000000000000","android_client_info":{"package_name":"com.mossapps.flick"}},"oauth_client":[],"api_key":[{"current_key":"AIzaSyDummyKeyForCIBuildOnly000000000"}],"services":{"appinvite_service":{"other_platform_oauth_client":[]}}}],"configuration_version":"1"}\n' > android/app/google-services.json
-
-      - name: Use debug signing for CI release build
-        run: sed -i -E '/signingConfig/s/=\s*.*/= signingConfigs.getByName("debug")/' android/app/build.gradle*
-        
-      - name: Build APK (arm64)
-        env:
-          ANDROID_NDK_ROOT: /usr/local/lib/android/sdk/ndk/28.2.13676358
-          BINDGEN_EXTRA_CLANG_ARGS_aarch64_linux_android: >-
-            --target=aarch64-linux-android21
-            --sysroot=/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot
-            -isystem/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include
-            -isystem/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android
-          CFLAGS_aarch64_linux_android: >-
-            --sysroot=/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot
-            -isystem/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android
-    
-        run: flutter build apk --release --target-platform android-arm64 -- 
+      - name: Build Android APK
+        run: flutter build apk --release --target-platform android-arm64
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: flick-android-arm64-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: "**/build/app/outputs/flutter-apk/*.apk"
+          if-no-files-found: error
