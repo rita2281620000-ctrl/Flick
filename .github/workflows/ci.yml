@@ -147,7 +147,8 @@ jobs:
           CFLAGS_aarch64_linux_android: >-
             --sysroot=/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot
             -isystem/usr/local/lib/android/sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/aarch64-linux-android
-        run: flutter build apk --release --target-platform android-arm64
+    
+        run: flutter build apk --release --target-platform android-arm64 -- --stacktrace
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
