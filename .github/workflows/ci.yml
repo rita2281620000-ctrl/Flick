@@ -128,6 +128,14 @@ jobs:
       - name: flutter test
         run: flutter test   
 
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r26d
+
+      - name: Add Rust Android target
+        run: rustup target add aarch64-linux-android
+        
       - name: Build Android APK
         run: flutter build apk --release --target-platform android-arm64
 
