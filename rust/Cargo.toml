@@ -29,7 +29,11 @@ parking_lot = "0.12"             # Faster mutexes
 once_cell = "1.19"               # Lazy static initialization
 realfft = "3.5"                  # Live visualizer FFT (already in lock via rubato)
 libc = "0.2"
-
+# Semantic search engine (all-MiniLM-L6-v2 via pure-Rust Candle)
+candle-core = "0.8"
+candle-nn = "0.8"
+candle-transformers = "0.8"
+tokenizers = { version = "0.21", default-features = false, features = ["fancy-regex"] }
 # Error handling (UAC2 + general)
 thiserror = "2.0"
 
@@ -90,3 +94,14 @@ notify = "8.2"
 
 [dev-dependencies]
 hound = "3.5"
+[profile.dev.package.gemm-common]
+opt-level = 3
+
+[profile.dev.package.gemm-f16]
+opt-level = 3
+
+[profile.release.package.gemm-common]
+opt-level = 3
+
+[profile.release.package.gemm-f16]
+opt-level = 3
