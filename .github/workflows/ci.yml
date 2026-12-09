@@ -129,15 +129,21 @@ jobs:
         run: flutter test   
 
       - name: Setup Android NDK
+        id: setup-ndk
         uses: nttld/setup-ndk@v1
         with:
           ndk-version: r26d
+          add-to-path: true
 
       - name: Add Rust Android target
         run: rustup target add aarch64-linux-android
-        
+
       - name: Build Android APK
-        run: flutter build apk --release --target-platform android-arm64
+        env:
+          ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
+          ANDROID_NDK_ROOT: ${{ steps.setup-ndk.outputs.ndk-path }}
+          CARGOKIT_USE_PRECOMPILED_BINARIES: "false"
+        run: flutter build apk --debug --target-platform android-arm64
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
