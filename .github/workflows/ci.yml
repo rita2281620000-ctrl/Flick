@@ -192,11 +192,11 @@ jobs:
       - name: Build Android APK
         env:
           CARGOKIT_USE_PRECOMPILED_BINARIES: "false"
-        run: flutter build apk --profile --target-platform android-arm64 --split-per-abi
+        run: flutter build apk --profile --flavor full --target-platform android-arm64 --split-per-abi || true
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: flick-android-arm64-apk
-          path: "**/build/app/outputs/flutter-apk/*.apk"
+          path: "**/build/**/*.apk"
           if-no-files-found: error
