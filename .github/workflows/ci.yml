@@ -138,6 +138,38 @@ jobs:
       - name: Add Rust Android target
         run: rustup target add aarch64-linux-android
 
+      - name: Create dummy google-services.json
+        run: |
+          PKG=$(grep -m 1 'applicationId' android/app/build.gradle* | sed -E 's/.*["'\'']([^"'\'']+)["'\''].*/\1/')
+          PKG=${PKG:-com.mossapps.flick}
+          mkdir -p android/app/src/full
+          cat << EOF > android/app/google-services.json
+          {
+            "project_info": {
+              "project_number": "123456789012",
+              "project_id": "flick-dummy-build",
+              "storage_bucket": "https://appspot.com"
+            },
+            "client": [
+              {
+                "client_info": {
+                  "mobilesdk_app_id": "1:123456789012:android:1234567890abcdef",
+                  "android_client_info": {
+                    "package_name": "$PKG"
+                  }
+                },
+                "api_key": [
+                  {
+                    "current_key": "AIzaSyDummyKeyForGitHubActionsBuild12345"
+                  }
+                ]
+              }
+            ],
+            "configuration_version": "1"
+          }
+          EOF
+          cp android/app/google-services.json android/app/src/full/google-services.json
+
       - name: Build Android APK
         env:
           ANDROID_NDK_HOME: ${{ steps.setup-ndk.outputs.ndk-path }}
